@@ -1,0 +1,92 @@
+{
+  "kind": "collectionType",
+  "collectionName": "productos",
+  "info": {
+    "singularName": "producto",
+    "pluralName": "productos",
+    "displayName": "Producto",
+    "description": "Productos del almacén"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string",
+      "required": true,
+      "minLength": 2,
+      "maxLength": 100
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "nombre",
+      "required": true
+    },
+    "descripcion_corta": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "descripcion_completa": {
+      "type": "richtext"
+    },
+    "precio": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    },
+    "precio_oferta": {
+      "type": "decimal",
+      "min": 0
+    },
+    "sku": {
+      "type": "string",
+      "unique": true,
+      "maxLength": 50
+    },
+    "stock": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
+    },
+    "imagenes": {
+      "type": "media",
+      "multiple": true,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "categoria": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::categoria.categoria",
+      "inversedBy": "productos"
+    },
+    "destacado": {
+      "type": "boolean",
+      "default": false
+    },
+    "nuevo": {
+      "type": "boolean",
+      "default": false
+    },
+    "activo": {
+      "type": "boolean",
+      "default": true
+    },
+    "fecha_disponible": {
+      "type": "date"
+    },
+    "meta_titulo": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "meta_descripcion": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "orden_categoria": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}
